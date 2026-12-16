@@ -12,3 +12,15 @@ button.addEventListener("mouseup", () => {
     button.style.transform = "scale(1)";
   }, 100);
 });
+
+// Header Transition After Scroll
+const header = document.getElementById("main-header");
+const scrollThreshold = 100;
+
+window.addEventListener("scroll",()=>{
+  if(window.scrollY > scrollThreshold){
+    header.classList.add("scrolled");
+  }else{
+    header.classList.remove("scrolled")
+  }
+})

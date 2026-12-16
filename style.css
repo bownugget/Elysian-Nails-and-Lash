@@ -1,3 +1,4 @@
+/* TESTING FUNCTIONALITY */
 .book {
   background-color: transparent;
   border: 2px outset red;
@@ -9,6 +10,56 @@
   color: black;
 }
 
+/* MAIN */
 body {
-  background-color: beige;
+  background-color: whitesmoke;
+  margin: 0;
+  height: 300vh;
+}
+
+/* CENTERING AN IMAGE */
+.center {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  overflow: hidden;
+}
+
+/* MAIN HEADER TRANSITION */
+#main-header {
+  background-color: rgba(0, 0, 0, 0.75);
+  color: #ffff;
+  width: 100%;
+  padding: 20px;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+
+  /* Header Follows User */
+  top: 0;
+  position: fixed;
+  z-index: 2;
+}
+/* USER SCROLLED */
+#main-header.scrolled {
+  background-color: black;
+}
+
+/* HIDES SCROLL WHEEL */
+html {
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.test-image{
+  z-index: 0;
+  height:200 px;
+  overflow: hidden;
+}
+
+.test-content{
+  position: relative;
+  z-index: 1;
 }
