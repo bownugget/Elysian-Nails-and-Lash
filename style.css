@@ -1,3 +1,6 @@
+/* FONT IMPORT */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400&display=swap");
+
 /* TESTING FUNCTIONALITY */
 .book {
   background-color: transparent;
@@ -17,30 +20,98 @@ body {
   height: 300vh;
 }
 
-/* CENTERING AN IMAGE */
-.center {
-  display: block;
-  margin-left: auto;
-  margin-right: auto;
-  overflow: hidden;
-}
-
 /* MAIN HEADER TRANSITION */
 #main-header {
   background-color: rgba(0, 0, 0, 0.75);
   color: #ffff;
+
+  /* Size of Header */
   width: 100%;
-  padding: 20px;
+  height: 90px;
+  box-sizing: border-box;
+
+  z-index: 2;
+  top: 0;
+  position: fixed;
+
+  /* Header Follows User */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 
   transition:
     background-color 0.3s ease,
     color 0.3s ease;
-
-  /* Header Follows User */
-  top: 0;
-  position: fixed;
-  z-index: 2;
 }
+
+.center-header {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.right-header {
+  padding-right: 80px;
+}
+
+.left-header {
+  padding-left: 20px;
+  display: flex;
+  align-items: center;
+}
+
+/* HEADER LINKS */
+.left-header a,
+.right-header a {
+  text-decoration: none;
+  color: white;
+
+  box-sizing: border-box;
+  padding: 0 15px;
+  height: 90px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 12px;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 300;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+
+  transition: color 0.3s ease;
+  isolation: isolate;
+}
+
+/* HOVER ANIMATION */
+.left-header a::before,
+.right-header a::before {
+  content: " ";
+
+  position: absolute;
+  inset: 0;
+
+  background-color: white;
+  transform: scaleY(0);
+  transform: scaleX(0);
+
+  transform-origin: bottom;
+
+  transition: transform 0.3s ease;
+  z-index: -1;
+}
+
+.left-header a:hover,
+.right-header a:hover {
+  color: black;
+}
+.left-header a:hover::before,
+.right-header a:hover::before {
+  transform: scaleY(1);
+  transform: scaleX(1);
+}
+
 /* USER SCROLLED */
 #main-header.scrolled {
   background-color: black;
@@ -53,13 +124,13 @@ html {
   -ms-overflow-style: none;
 }
 
-.test-image{
+.test-image {
   z-index: 0;
-  height:200 px;
+  height: 200 px;
   overflow: hidden;
 }
 
-.test-content{
+.test-content {
   position: relative;
   z-index: 1;
 }
