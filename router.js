@@ -6,11 +6,11 @@ const routes = {
   services: "services.html",
   gallery: "gallery.html",
   contact: "contact.html",
-  book: "book.html"
+  book: "book.html",
 };
 
 async function navigate() {
-  const route = windows.location.hash.slice(2) || "home";
+  const route = window.location.hash.slice(2) || "home";
 
   const page = routes[route];
 
@@ -28,10 +28,7 @@ async function navigate() {
 
     const html = await response.text();
 
-    const doc = new DOMParser().parseFromString(
-      html,
-      "text/html"
-    );
+    const doc = new DOMParser().parseFromString(html, "text/html");
 
     const newContent = doc.querySelector("#content");
 
@@ -39,13 +36,11 @@ async function navigate() {
       throw new Error("Missing #content in " + page);
     }
 
-    document.querySelector("#content").innerHTML =
-      newContent.innerHTML;
+    document.querySelector("#content").innerHTML = newContent.innerHTML;
 
     document.title = doc.title;
 
     window.scrollTo(0, 0);
-
   } catch (error) {
     console.error("Navigation error:", error);
   }
