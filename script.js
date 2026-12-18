@@ -15,17 +15,28 @@ if (button) {
   });
 }
 
-// LINKS THE HEADERS
-fetch("header.html")
-  .then((response) => response.text())
-  .then((data) => {
-    document.getElementById("header-placeholder").innerHTML = data;
+async function loadHeader() {
+  try {
+    const response = await fetch("header.html");
 
-    // HEADER TRANSITION AFTER SCROLL
+    if (!response.ok) {
+      throw new Error("Could not load header.html");
+    }
+
+    const data = await response.text();
+
+    const placeholder = document.getElementById("header-placeholder");
+
+    if (!placeholder) {
+      throw new Error("Header placeholder not found");
+    }
+
+    placeholder.innerHTML = data;
+
+    // Header scroll animation
     const header = document.getElementById("main-header");
     const scrollThreshold = 100;
 
-    // Check initial scroll position
     function updateHeader() {
       if (window.scrollY > scrollThreshold) {
         header.classList.add("scrolled");
@@ -34,10 +45,11 @@ fetch("header.html")
       }
     }
 
-    // Listen for scrolling
     window.addEventListener("scroll", updateHeader);
-
-    // Run once when header loads
     updateHeader();
-  })
-  .catch((error) => console.error("Error loading header:", error));
+  } catch (error) {
+    console.error("Error loading header:", error);
+  }
+}
+
+loadHeader();
